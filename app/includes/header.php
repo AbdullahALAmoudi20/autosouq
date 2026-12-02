@@ -58,6 +58,7 @@ $flashes    = take_flashes();
         <button class="nav-toggle" type="button"
                 aria-expanded="false" aria-controls="primary-nav">
             <span class="nav-toggle-bar" aria-hidden="true"></span>
+            <span class="nav-toggle-text" aria-hidden="true">Menu</span>
             <span class="sr-only">Show navigation menu</span>
         </button>
 

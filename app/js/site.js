@@ -24,21 +24,41 @@
             return;
         }
 
-        toggle.addEventListener('click', function () {
-            var isOpen = nav.classList.toggle('is-open');
+        function setOpen(isOpen) {
+            nav.classList.toggle('is-open', isOpen);
             toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             toggle.querySelector('.sr-only').textContent =
                 isOpen ? 'Hide navigation menu' : 'Show navigation menu';
+        }
+
+        toggle.addEventListener('click', function () {
+            setOpen(!nav.classList.contains('is-open'));
         });
 
         // Escape closes the menu and returns focus to the button.
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-                nav.classList.remove('is-open');
-                toggle.setAttribute('aria-expanded', 'false');
+                setOpen(false);
                 toggle.focus();
             }
         });
+
+        // Choosing a link closes the menu (matters for #links on the same
+        // page), and so does widening the window past the phone layout.
+        nav.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                setOpen(false);
+            }
+        });
+        if (window.matchMedia) {
+            var wide = window.matchMedia('(min-width: 981px)');
+            var onWide = function () { if (wide.matches) { setOpen(false); } };
+            if (wide.addEventListener) {
+                wide.addEventListener('change', onWide);
+            } else if (wide.addListener) {
+                wide.addListener(onWide);
+            }
+        }
     }
 
     /* 2. Confirm destructive actions. Any form with data-confirm="..." asks

@@ -2406,3 +2406,94 @@ html { scroll-padding-bottom: 5rem; }
 .verification-shell form { max-width: 22rem; margin-inline: auto; }
 .code-boxes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .45rem; max-width: 22rem; }
 .field .code-boxes input[type="text"] { min-width: 0; padding: .6rem 0; text-align: center; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   RESPONSIVE SIZING
+   1. Wide screens: the layout is built in rem, so raising the root font size
+      scales text, spacing and buttons together, and the content column grows
+      with it instead of sitting small in the middle of a 2K/4K screen.
+   2. Phones and small tablets (980px and under): the header is one compact
+      row (logo, cart, menu button). The menu button is a clear filled button
+      that turns into an X, and the links drop down underneath.
+   ========================================================================== */
+
+@media (min-width: 1600px) { html { font-size: 17px; } :root { --max-width: 1320px; } }
+@media (min-width: 1920px) { html { font-size: 18px; } :root { --max-width: 1440px; } }
+@media (min-width: 2400px) { html { font-size: 20px; } :root { --max-width: 1760px; } }
+
+/* hamburger bars, drawn the same at every size; they form an X when open */
+.nav-toggle-bar {
+    position: relative;
+    width: 18px; height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: background-color .2s;
+}
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+    position: absolute;
+    left: 0;
+    width: 18px; height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .2s, top .2s;
+}
+.nav-toggle-bar::before { top: -6px; }
+.nav-toggle-bar::after  { top: 6px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::after  { top: 0; transform: rotate(-45deg); }
+
+@media (max-width: 980px) {
+    .header-inner { gap: .6rem; padding: .5rem .6rem .5rem .8rem; }
+    .brand { min-width: 0; }
+
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+        order: 3;
+        min-height: 44px;            /* a comfortable finger-sized target */
+        padding: .5rem .85rem;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: var(--accent);
+        color: #fff;
+        font: inherit;
+        font-size: .92rem;
+        font-weight: 600;
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / .25);
+    }
+    .nav-toggle:hover { background: var(--accent-dim); }
+
+    .cart-chip { order: 2; padding: .4rem .7rem; }
+    .admin-chip { order: 4; border-left: none; padding-left: 0; }
+
+    .primary-nav {
+        order: 5;
+        flex-basis: 100%;
+        display: none;
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+        border-top: 1px solid var(--line);
+    }
+    .primary-nav.is-open { display: block; }
+    .primary-nav ul { flex-direction: column; gap: .15rem; padding-block: .5rem; }
+    .primary-nav a { padding: .75rem .8rem; }
+}
+
+@media (max-width: 600px) {
+    .brand-text small { display: none; }     /* the tagline, to keep one row */
+    .cart-count { display: none; }           /* the total is enough here */
+    .cart-total { font-size: .88rem; }
+    .brand-mark { width: 2.3rem; height: 2.3rem; }
+}
+
+@media (max-width: 420px) {
+    .nav-toggle { padding-inline: .75rem; }
+    .nav-toggle-text { display: none; }      /* the icon alone; the button keeps its name */
+}
+
+@media (max-width: 360px) {
+    .brand-text { display: none; }           /* very small phones: logo mark only */
+}
