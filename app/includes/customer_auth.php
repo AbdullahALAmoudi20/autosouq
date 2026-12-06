@@ -638,7 +638,17 @@ function customer_login(string $email, string $password, string $next): array
         return ['ok' => true, 'signed_in' => true, 'message' => 'Welcome back, ' . $user['full_name'] . '.'];
     }
 
-    return customer_email_start($user, $next) + ['credentials_valid' => true];
+    $result = customer_email_start($user, $next);
+
+    // The password was right but the code email could not be sent (for
+    // example Resend's test sender only reaches its own owner). Sign in
+    // directly instead of locking the customer out.
+    if (!empty($result['send_failed'])) {
+        customer_start_session((int) $user['user_id'], (string) $user['full_name']);
+        return ['ok' => true, 'signed_in' => true, 'message' => 'Welcome back, ' . $user['full_name'] . '.'];
+    }
+
+    return $result + ['credentials_valid' => true];
 }
 
 /**

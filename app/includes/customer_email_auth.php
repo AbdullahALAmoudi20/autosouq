@@ -85,7 +85,10 @@ function customer_email_start(array $user, string $next): array
 
     if ($response['status'] < 200 || $response['status'] >= 300 || empty($response['data']['id'])) {
         error_log('AutoSouq customer email send failed (HTTP ' . $response['status'] . ').');
-        return ['ok' => false, 'message' => 'Could not send the sign-in code. Try again later or contact the site administrator.'];
+        // send_failed lets the caller sign the customer in without a code,
+        // so a failed email (e.g. Resend test mode) never locks anyone out.
+        return ['ok' => false, 'send_failed' => true,
+                'message' => 'Could not send the sign-in code. Try again later or contact the site administrator.'];
     }
 
     $_SESSION['customer_email_challenge'] = [
